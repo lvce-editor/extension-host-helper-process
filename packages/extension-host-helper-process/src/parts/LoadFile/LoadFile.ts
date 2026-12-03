@@ -8,7 +8,7 @@ export const loadFile = async (path: string): Promise<void> => {
     Assert.string(path)
     const module = await ImportScript.importScript(path)
     if (module && module.commandMap) {
-      const {commandMap} = module
+      const { commandMap } = module
       CommandState.registerCommands(commandMap)
     } else if (module && module.execute) {
       CommandState.setExecute(module.execute)

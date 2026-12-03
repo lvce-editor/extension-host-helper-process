@@ -2,7 +2,7 @@ import * as GetModulesErrorStack from '../GetModulesErrorStack/GetModulesErrorSt
 import * as JoinLines from '../JoinLines/JoinLines.ts'
 import * as SplitLines from '../SplitLines/SplitLines.ts'
 
-const cleanImportSyntaxError = (error: any): any => {
+const cleanImportSyntaxError = (error: SyntaxError): SyntaxError => {
   const cleanStackLines = GetModulesErrorStack.getModulesErrorStack(error.stack)
   const cleanError = new SyntaxError(error.message)
   const currentStack = JoinLines.joinLines(SplitLines.splitLines(new Error().stack).slice(3))
@@ -12,7 +12,7 @@ const cleanImportSyntaxError = (error: any): any => {
   return cleanError
 }
 
-export const cleanImportError = (error: any): any => {
+export const cleanImportError = (error: unknown): unknown => {
   if (error && error instanceof SyntaxError) {
     return cleanImportSyntaxError(error)
   }
