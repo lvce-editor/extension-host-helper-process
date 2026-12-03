@@ -1,8 +1,8 @@
 /**
- *
- * @param {string|undefined} lines
- * @returns string[]
- */
+
+@param {string|undefined} lines
+@returns string[]
+*/
 export const splitLines = (lines: string | undefined): readonly string[] => {
   if (!lines) {
     return []

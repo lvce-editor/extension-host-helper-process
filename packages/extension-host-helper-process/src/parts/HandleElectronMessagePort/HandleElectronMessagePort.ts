@@ -8,7 +8,7 @@ const handleClose = () => {
   process.exit(0)
 }
 
-export const handleElectronMessagePort = async (messagePort: any, ipcId: any): Promise<void> => {
+export const handleElectronMessagePort = async (messagePort: unknown, ipcId: unknown): Promise<void> => {
   Assert.object(messagePort)
   const ipc = await IpcChild.listen({
     messagePort,
@@ -16,7 +16,6 @@ export const handleElectronMessagePort = async (messagePort: any, ipcId: any): P
   })
   HandleIpc.handleIpc(ipc)
   if (ipcId === IpcId.ExtensionHostWorker) {
-    // @ts-ignore
-    ipc.addEventListener('close', handleClose)
+    ;(ipc as EventTarget).addEventListener('close', handleClose)
   }
 }

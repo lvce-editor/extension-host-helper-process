@@ -11,7 +11,7 @@ const isJustPath = (line: string): boolean => {
   return RE_JUST_PATH.test(line)
 }
 
-export const getModulesErrorStack = (stderr: any) => {
+export const getModulesErrorStack = (stderr: string | undefined) => {
   const lines = SplitLines.splitLines(stderr)
   let startIndex = -1
   const extraLines: string[] = []

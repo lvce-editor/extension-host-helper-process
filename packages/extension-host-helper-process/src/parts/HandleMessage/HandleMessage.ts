@@ -2,11 +2,11 @@ import * as Callback from '../Callback/Callback.ts'
 import * as Command from '../Command/Command.ts'
 import * as JsonRpc from '../JsonRpc/JsonRpc.ts'
 
-const preparePrettyError = (error: any) => {
+const preparePrettyError = (error: unknown) => {
   return error
 }
 
-const logError = (error: any) => {
+const logError = () => {
   // this is handled by shared process
 }
 
@@ -14,7 +14,7 @@ const requiresSocket = () => {
   return false
 }
 
-export const handleMessage = (event: any) => {
+export const handleMessage = (event: { readonly data: unknown; readonly target: unknown }) => {
   return JsonRpc.handleJsonRpcMessage(
     event.target,
     event.data,
