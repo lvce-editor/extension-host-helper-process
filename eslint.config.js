@@ -38,4 +38,24 @@ export default defineConfig([
       'sonarjs/argument-type': 'off',
     },
   },
+  {
+    // The helper process implements the child-side transport for the extension host.
+    files: ['packages/extension-host-helper-process/package.json'],
+    rules: {
+      'virtual-dom/no-restricted-dependencies': [
+        'error',
+        { restrictions: { '@lvce-editor/ipc': '^13.8.0', '@lvce-editor/json-rpc': '^5.4.0' } },
+      ],
+    },
+  },
+  {
+    files: [
+      'packages/extension-host-helper-process/src/parts/Callback/Callback.ts',
+      'packages/extension-host-helper-process/src/parts/IpcChildModule/IpcChildModule.ts',
+      'packages/extension-host-helper-process/src/parts/JsonRpc/JsonRpc.ts',
+    ],
+    rules: {
+      'rpc/no-low-level-rpc-packages': ['error', { allow: ['@lvce-editor/ipc', '@lvce-editor/json-rpc'] }],
+    },
+  },
 ])
