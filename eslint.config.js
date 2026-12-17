@@ -42,10 +42,7 @@ export default defineConfig([
     // The helper process implements the child-side transport for the extension host.
     files: ['packages/extension-host-helper-process/package.json'],
     rules: {
-      'virtual-dom/no-restricted-dependencies': [
-        'error',
-        { restrictions: { '@lvce-editor/ipc': '^13.8.0', '@lvce-editor/json-rpc': '^5.4.0' } },
-      ],
+      'virtual-dom/no-restricted-dependencies': ['error', { restrictions: { '@lvce-editor/ipc': '^13.8.0', '@lvce-editor/json-rpc': '^5.4.0' } }],
     },
   },
   {

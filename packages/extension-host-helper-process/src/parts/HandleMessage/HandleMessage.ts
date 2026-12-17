@@ -15,13 +15,5 @@ const requiresSocket = () => {
 }
 
 export const handleMessage = (event: { readonly data: unknown; readonly target: unknown }) => {
-  return JsonRpc.handleJsonRpcMessage(
-    event.target,
-    event.data,
-    Command.execute,
-    Callback.resolve,
-    preparePrettyError,
-    logError,
-    requiresSocket,
-  )
+  return JsonRpc.handleJsonRpcMessage(event.target, event.data, Command.execute, Callback.resolve, preparePrettyError, logError, requiresSocket)
 }
