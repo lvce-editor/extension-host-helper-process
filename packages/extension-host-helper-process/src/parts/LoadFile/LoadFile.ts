@@ -7,10 +7,10 @@ export const loadFile = async (path: string): Promise<void> => {
   try {
     Assert.string(path)
     const module = await ImportScript.importScript(path)
-    if (module && module.commandMap) {
+    if (module.commandMap) {
       const { commandMap } = module
       CommandState.registerCommands(commandMap)
-    } else if (module && module.execute) {
+    } else if (module.execute) {
       CommandState.setExecute(module.execute)
     } else {
       throw new Error(`missing export const execute function`)
