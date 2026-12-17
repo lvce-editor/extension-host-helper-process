@@ -1,10 +1,7 @@
 import * as IpcChildModule from '../IpcChildModule/IpcChildModule.ts'
 
 interface LegacyIpcTransport {
-  readonly on: (
-    type: 'message',
-    listener: (event: { readonly data: unknown; readonly target: unknown }) => Promise<void>,
-  ) => void
+  readonly on: (type: 'message', listener: (event: { readonly data: unknown; readonly target: unknown }) => Promise<void>) => void
 }
 
 export type IpcTransport = EventTarget | LegacyIpcTransport
